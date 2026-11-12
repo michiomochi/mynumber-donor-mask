@@ -105,19 +105,18 @@ def test_cli_run(tpl, tmp_path):
     assert cli.main(["run", "--in", str(inp), "--out", str(inp / "x")]) == 2
 
 
-def test_half_fallback_is_opt_in(cfg):
-    assert cfg.verify.half_zncc_fallback == 0.0
-    assert load_config(ROOT / "config.tolerant.toml").verify.half_zncc_fallback > 0
+def test_half_fallback_enabled_by_default(cfg):
+    assert cfg.verify.half_zncc_fallback > 0
 
 
-def test_tolerant_covers_when_ok(tpl):
-    """tolerant でも ok になったものは欄を完全に覆う（右半分をぼかした場面）。"""
+def test_covers_when_ok_with_blurred_right_half(tpl, cfg):
+    """右半分をぼかしても、ok になったものは欄を完全に覆う。"""
     img, quad = scene(tpl, 0, 1.0)
     x = quad[:, 0]
     x0, x1 = int(x.min() + 0.55 * (x.max() - x.min())), int(x.max())
     y0, y1 = int(quad[:, 1].min()), int(quad[:, 1].max())
     img[y0:y1, x0:x1] = cv2.GaussianBlur(img[y0:y1, x0:x1], (0, 0), 3)
-    res, out, _ = pipeline.process(img, tpl, load_config(ROOT / "config.tolerant.toml"))
+    res, out, _ = pipeline.process(img, tpl, cfg)
     if res["status"] == "ok":
         gt = np.zeros(img.shape[:2], np.uint8)
         cv2.fillPoly(gt, [np.round(quad).astype(np.int32)], 1)
