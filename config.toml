@@ -22,3 +22,4 @@ zncc_min = 0.30           # 位置合わせ後の局所正規化 ZNCC の下限
 half_consistency = 0.06   # 左右半分で別々に推定した枠の4角のずれ（対角線に対する比）の上限
 half_min_inliers = 8      # 半分ごとの最小インライアー数
 residual_min_inliers = 25 # 塗った後の再検出でこれ以上見つかったら review（検出ゲートの min_inliers と同じ値）
+half_zncc_fallback = 0.0  # 0=無効（既定）。片側の対応点が少なく左右別推定ができないとき、左右それぞれの ZNCC がこの値以上なら通す。ゆるめる設定なので config.tolerant.toml だけで有効にする
