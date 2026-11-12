@@ -12,7 +12,7 @@ REQUIRED = {
                "max_aspect_dev": float},
     "mask": {"pad_x": float, "pad_y": float, "grow_px": int},
     "verify": {"margin_px": int, "zncc_min": float, "half_consistency": float, "half_min_inliers": int,
-               "residual_min_inliers": int},
+               "residual_min_inliers": int, "half_zncc_fallback": float},
 }
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config.toml"
 
